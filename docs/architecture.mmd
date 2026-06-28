@@ -1,0 +1,24 @@
+flowchart TB
+  subgraph client["Browser"]
+    UI["Next.js App Router UI<br/>(server and client components)"]
+  end
+
+  subgraph server["Next.js server runtime"]
+    ACT["Server actions"]
+    VAL["Zod validation"]
+    MUT["Mutations"]
+    QRY["Query layer"]
+    ENG["Readiness engine<br/>(pure, deterministic)"]
+    AST["Risk Review Assistant<br/>(rule-based)"]
+  end
+
+  DB[("SQLite via Drizzle ORM<br/>file (local) or in-memory (demo)")]
+
+  UI -- "form submissions" --> ACT
+  ACT --> VAL --> MUT --> DB
+  UI -- "server-rendered data" --> QRY --> DB
+  QRY --> ENG
+  ENG --> AST
+  QRY --> AST
+  ENG -- "score and recommendation" --> UI
+  AST -- "findings and next actions" --> UI
